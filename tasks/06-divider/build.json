@@ -1,0 +1,10 @@
+{
+  "correct": "correct",
+  "candidates": [
+    { "name": "correct", "label": "correct", "netlist": "correct.cir",
+      "description": "Clean 2:1 divider; every node connects to at least two terminals." },
+    { "name": "wrong_dangling", "label": "wrong", "netlist": "wrong_dangling.cir",
+      "failure_class": "dangling-net",
+      "description": "Adds a stray resistor to node 'n3' that connects to nothing else — a floating/dangling net." }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "correct": "correct",
+  "candidates": [
+    { "name": "correct", "label": "correct", "netlist": "correct.cir",
+      "description": "Drain to RD/VDD, source to ground: a proper common-source stage in saturation." },
+    { "name": "wrong_terminal_swap", "label": "wrong", "netlist": "wrong_terminal_swap.cir",
+      "failure_class": "mosfet-terminal-swap",
+      "description": "Gate and drain swapped on M1 — a terminal-to-net error LLMs make; the output sees no signal path, so the stage does not amplify." }
+  ]
+}

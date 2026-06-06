@@ -1,0 +1,26 @@
+{
+  "candidates": [
+    {
+      "name": "correct",
+      "label": "correct",
+      "netlist": "correct.cir",
+      "failure_class": null,
+      "description": "C in series, R to ground: -3 dB at 1 kHz, 0 dB high-frequency passband.",
+      "produced": {
+        "hf_gain_db": -4.34293954e-06,
+        "fc_hz": 1002.4828708846946
+      }
+    },
+    {
+      "name": "wrong_swapped",
+      "label": "wrong",
+      "netlist": "wrong_swapped.cir",
+      "failure_class": "rc-swapped-hp-vs-lp",
+      "description": "Swapped C and R, turning it into a low-pass filter; high-frequency response is wrong.",
+      "produced": {
+        "hf_gain_db": -60.0000074,
+        "fc_hz": 10.0
+      }
+    }
+  ]
+}

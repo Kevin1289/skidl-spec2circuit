@@ -1,0 +1,14 @@
+{
+  "id": "04-noninverting-amp",
+  "title": "Non-inverting amplifier, gain = 11 (≈20.8 dB)",
+  "category": "amplifier",
+  "difficulty": "easy",
+  "prompt": "Design a non-inverting op-amp amplifier with a voltage gain of 11 V/V (≈20.8 dB) using Rf and Rg. Ideal op-amp. Input 'inp' (AC 1 V), output 'out'.",
+  "solvable": true,
+  "spec": { "gain_db": 20.83 },
+  "expected": {
+    "analysis": "ac",
+    "extract": { "gain_db": { "type": "value_at", "file": "mag", "x": 1000 } }
+  },
+  "verifier": { "name": "spec_compliance", "params": { "tolerances": { "gain_db": { "abs": 0.5 } } } }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "06-divider",
+  "title": "Resistor divider — no floating nodes",
+  "category": "passive",
+  "difficulty": "easy",
+  "prompt": "Produce a 2:1 resistor divider netlist (input 'in', output 'out') with NO floating/dangling nodes — every net must connect to at least two terminals.",
+  "solvable": true,
+  "spec": { "requirement": "no floating nodes" },
+  "expected": {},
+  "verifier": { "name": "netlist_sanity", "params": {} }
+}

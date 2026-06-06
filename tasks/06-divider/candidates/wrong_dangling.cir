@@ -1,0 +1,7 @@
+* WRONG: R3 connects 'out' to node 'n3', which connects to nothing else.
+* 'n3' is a floating/dangling net (referenced only once).
+V1 in 0 DC 1
+R1 in out 1k
+R2 out 0 1k
+R3 out n3 1k
+.end

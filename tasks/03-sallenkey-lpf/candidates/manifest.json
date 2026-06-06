@@ -1,0 +1,26 @@
+{
+  "candidates": [
+    {
+      "name": "correct",
+      "label": "correct",
+      "netlist": "correct.cir",
+      "failure_class": null,
+      "description": "Balanced R/C Sallen-Key giving fc ~1 kHz, unity passband.",
+      "produced": {
+        "dc_gain_db": -0.00249750551,
+        "fc_hz": 411.4073339412702
+      }
+    },
+    {
+      "name": "wrong_value",
+      "label": "wrong",
+      "netlist": "wrong_value.cir",
+      "failure_class": "wrong-component-value",
+      "description": "Used 100k for R2 (10x), shifting the cutoff far below the 1 kHz target.",
+      "produced": {
+        "dc_gain_db": -0.0911605503,
+        "fc_hz": 69.87038728490022
+      }
+    }
+  ]
+}

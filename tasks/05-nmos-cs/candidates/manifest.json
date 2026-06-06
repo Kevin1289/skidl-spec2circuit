@@ -1,0 +1,24 @@
+{
+  "candidates": [
+    {
+      "name": "correct",
+      "label": "correct",
+      "netlist": "correct.cir",
+      "failure_class": null,
+      "description": "Drain to RD/VDD, source to ground: a proper common-source stage in saturation.",
+      "produced": {
+        "gain_db": 12.1877199
+      }
+    },
+    {
+      "name": "wrong_terminal_swap",
+      "label": "wrong",
+      "netlist": "wrong_terminal_swap.cir",
+      "failure_class": "mosfet-terminal-swap",
+      "description": "Gate and drain swapped on M1 \u2014 a terminal-to-net error LLMs make; the output sees no signal path, so the stage does not amplify.",
+      "produced": {
+        "_sim_error": "RuntimeError: ngspice produced no data files.\nstderr:\nError: argument out of range for db\n  in term: vdb(out)\n\n"
+      }
+    }
+  ]
+}

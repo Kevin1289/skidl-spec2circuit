@@ -1,0 +1,16 @@
+* WRONG: gate and drain swapped on M1. The input now drives the drain node and
+* the output node drives the gate — a real terminal-to-net mapping error. The
+* output sees no signal path, so the stage does not amplify.
+* (A plain drain/source swap is NOT used here: a SPICE MOSFET is symmetric, so the
+*  simulator silently "fixes" it — which is itself a worth-knowing subtlety.)
+.model NMOD NMOS (LEVEL=1 KP=200u VTO=1 LAMBDA=0.02)
+VDD vdd 0 DC 5
+RD vdd out 1k
+M1 g out 0 0 NMOD W=20u L=1u
+Vg g 0 DC 2 AC 1
+.control
+op
+ac dec 10 1 100k
+wrdata mag.txt vdb(out)
+.endc
+.end

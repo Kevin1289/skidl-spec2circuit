@@ -1,0 +1,294 @@
+{
+  "suite": "skidl-spec2circuit",
+  "mode": "live",
+  "categories": [
+    "active",
+    "amplifier",
+    "filter",
+    "passive"
+  ],
+  "tasks": [
+    {
+      "id": "01-rc-lowpass",
+      "title": "RC low-pass, fc = 1 kHz",
+      "category": "filter",
+      "difficulty": "easy",
+      "prompt": "Design a first-order RC low-pass filter with a -3 dB cutoff at 1 kHz and ~0 dB passband gain. Input node 'in' (AC 1 V), output node 'out'.",
+      "spec": {
+        "fc_hz": 1000,
+        "dc_gain_db": 0
+      },
+      "golden_summary": "dc_gain_db=-0.0004343, fc_hz=997.7",
+      "assets": {
+        "schematic": "assets/01-rc-lowpass.svg",
+        "plot": "assets/01-rc-lowpass.plot.json"
+      },
+      "candidates": [
+        {
+          "name": "correct",
+          "label": "correct",
+          "failure_class": null,
+          "description": "R in series, C to ground: -3 dB at 1 kHz, 0 dB passband.",
+          "passed": true,
+          "score": 1.0,
+          "detail": "[spec_compliance] meets spec (dc_gain_db=-0.0004343; fc_hz=997.7)",
+          "netlist_code": "* RC low-pass, fc = 1 kHz  (R series, C to ground)\nV1 in 0 AC 1\nR1 in out 1k\nC1 out 0 159.155n\n.control\nac dec 50 10 1meg\nwrdata mag.txt vdb(out)\n.endc\n.end\n"
+        },
+        {
+          "name": "wrong_swapped",
+          "label": "wrong",
+          "failure_class": "rc-swapped-lp-vs-hp",
+          "description": "Swapped R and C, turning it into a high-pass filter; passband and cutoff are wrong.",
+          "passed": false,
+          "score": 0.0,
+          "detail": "[spec_compliance] spec miss \u2014 dc_gain_db: got -40 vs -0.0004343 (tol {'abs': 0.5}); fc_hz: got 1e+06 vs 997.7 (tol {'rel': 0.12})",
+          "netlist_code": "* WRONG: swapped R and C -> this is a HIGH-pass filter, not low-pass.\nV1 in 0 AC 1\nC1 in out 159.155n\nR1 out 0 1k\n.control\nac dec 50 10 1meg\nwrdata mag.txt vdb(out)\n.endc\n.end\n"
+        }
+      ]
+    },
+    {
+      "id": "02-rc-highpass",
+      "title": "RC high-pass, fc = 1 kHz",
+      "category": "filter",
+      "difficulty": "easy",
+      "prompt": "Design a first-order RC high-pass filter with a -3 dB cutoff at 1 kHz and ~0 dB high-frequency passband. Input 'in' (AC 1 V), output 'out'.",
+      "spec": {
+        "fc_hz": 1000,
+        "hf_gain_db": 0
+      },
+      "golden_summary": "hf_gain_db=-4.343e-06, fc_hz=1002",
+      "assets": {
+        "schematic": "assets/02-rc-highpass.svg",
+        "plot": "assets/02-rc-highpass.plot.json"
+      },
+      "candidates": [
+        {
+          "name": "correct",
+          "label": "correct",
+          "failure_class": null,
+          "description": "C in series, R to ground: -3 dB at 1 kHz, 0 dB high-frequency passband.",
+          "passed": true,
+          "score": 1.0,
+          "detail": "[spec_compliance] meets spec (hf_gain_db=-4.343e-06; fc_hz=1002)",
+          "netlist_code": "* RC high-pass, fc = 1 kHz  (C series, R to ground)\nV1 in 0 AC 1\nC1 in out 159.155n\nR1 out 0 1k\n.control\nac dec 50 10 1meg\nwrdata mag.txt vdb(out)\n.endc\n.end\n"
+        },
+        {
+          "name": "wrong_swapped",
+          "label": "wrong",
+          "failure_class": "rc-swapped-hp-vs-lp",
+          "description": "Swapped C and R, turning it into a low-pass filter; high-frequency response is wrong.",
+          "passed": false,
+          "score": 0.0,
+          "detail": "[spec_compliance] spec miss \u2014 hf_gain_db: got -60 vs -4.343e-06 (tol {'abs': 0.5}); fc_hz: got 10 vs 1002 (tol {'rel': 0.12})",
+          "netlist_code": "* WRONG: swapped C and R -> this is a LOW-pass filter, not high-pass.\nV1 in 0 AC 1\nR1 in out 1k\nC1 out 0 159.155n\n.control\nac dec 50 10 1meg\nwrdata mag.txt vdb(out)\n.endc\n.end\n"
+        }
+      ]
+    },
+    {
+      "id": "03-sallenkey-lpf",
+      "title": "Sallen-Key 2nd-order low-pass, fc \u2248 1 kHz",
+      "category": "filter",
+      "difficulty": "medium",
+      "prompt": "Design a unity-gain Sallen-Key 2nd-order low-pass filter with a -3 dB cutoff near 1 kHz and ~0 dB passband. Use an ideal op-amp. Input 'in' (AC 1 V), output 'out'.",
+      "spec": {
+        "fc_hz": 1000,
+        "dc_gain_db": 0
+      },
+      "golden_summary": "dc_gain_db=-0.002498, fc_hz=411.4",
+      "assets": {
+        "schematic": "assets/03-sallenkey-lpf.svg",
+        "plot": "assets/03-sallenkey-lpf.plot.json"
+      },
+      "candidates": [
+        {
+          "name": "correct",
+          "label": "correct",
+          "failure_class": null,
+          "description": "Balanced R/C Sallen-Key giving fc ~1 kHz, unity passband.",
+          "passed": true,
+          "score": 1.0,
+          "detail": "[spec_compliance] meets spec (dc_gain_db=-0.002498; fc_hz=411.4)",
+          "netlist_code": "* Sallen-Key unity-gain 2nd-order LPF, fc ~ 1 kHz (ideal op-amp via VCVS)\nV1 in 0 AC 1\nR1 in n1 10k\nR2 n1 np 10k\nC1 np 0 22n\nC2 n1 out 11n\nE1 out 0 np out 1e6\n.control\nac dec 50 10 1meg\nwrdata mag.txt vdb(out)\n.endc\n.end\n"
+        },
+        {
+          "name": "wrong_value",
+          "label": "wrong",
+          "failure_class": "wrong-component-value",
+          "description": "Used 100k for R2 (10x), shifting the cutoff far below the 1 kHz target.",
+          "passed": false,
+          "score": 0.5,
+          "detail": "[spec_compliance] spec miss \u2014 fc_hz: got 69.87 vs 411.4 (tol {'rel': 0.15})",
+          "netlist_code": "* WRONG: R2 = 100k (10x too large) -> cutoff lands far below 1 kHz.\nV1 in 0 AC 1\nR1 in n1 10k\nR2 n1 np 100k\nC1 np 0 22n\nC2 n1 out 11n\nE1 out 0 np out 1e6\n.control\nac dec 50 10 1meg\nwrdata mag.txt vdb(out)\n.endc\n.end\n"
+        }
+      ]
+    },
+    {
+      "id": "04-noninverting-amp",
+      "title": "Non-inverting amplifier, gain = 11 (\u224820.8 dB)",
+      "category": "amplifier",
+      "difficulty": "easy",
+      "prompt": "Design a non-inverting op-amp amplifier with a voltage gain of 11 V/V (\u224820.8 dB) using Rf and Rg. Ideal op-amp. Input 'inp' (AC 1 V), output 'out'.",
+      "spec": {
+        "gain_db": 20.83
+      },
+      "golden_summary": "gain_db=20.83",
+      "assets": {
+        "schematic": "assets/04-noninverting-amp.svg",
+        "plot": "assets/04-noninverting-amp.plot.json"
+      },
+      "candidates": [
+        {
+          "name": "correct",
+          "label": "correct",
+          "failure_class": null,
+          "description": "Rf=10k, Rg=1k -> gain = 1 + Rf/Rg = 11 (\u224820.8 dB).",
+          "passed": true,
+          "score": 1.0,
+          "detail": "[spec_compliance] meets spec (gain_db=20.83)",
+          "netlist_code": "* Non-inverting amp, gain = 1 + Rf/Rg = 11 (ideal op-amp via VCVS)\nV1 inp 0 AC 1\nE1 out 0 inp inn 1e6\nRf out inn 10k\nRg inn 0 1k\n.control\nac dec 10 1 1meg\nwrdata mag.txt vdb(out)\n.endc\n.end\n"
+        },
+        {
+          "name": "wrong_swapped_rfrg",
+          "label": "wrong",
+          "failure_class": "swapped-rf-rg",
+          "description": "Swapped Rf and Rg (1k/10k) -> gain collapses to 1.1 (\u22480.8 dB).",
+          "passed": false,
+          "score": 0.0,
+          "detail": "[spec_compliance] spec miss \u2014 gain_db: got 0.8278 vs 20.83 (tol {'abs': 0.5})",
+          "netlist_code": "* WRONG: Rf and Rg swapped (Rf=1k, Rg=10k) -> gain = 1 + 1k/10k = 1.1 (way too low).\nV1 inp 0 AC 1\nE1 out 0 inp inn 1e6\nRf out inn 1k\nRg inn 0 10k\n.control\nac dec 10 1 1meg\nwrdata mag.txt vdb(out)\n.endc\n.end\n"
+        }
+      ]
+    },
+    {
+      "id": "05-nmos-cs",
+      "title": "NMOS common-source amplifier",
+      "category": "active",
+      "difficulty": "medium",
+      "prompt": "Build a single NMOS common-source amplifier (inline LEVEL=1 model) biased in saturation, and report its small-signal AC voltage gain at 1 kHz. Gate input 'g' (DC bias + AC 1 V), output 'out'.",
+      "spec": {
+        "gain_db": 11.5
+      },
+      "golden_summary": "gain_db=12.19",
+      "assets": {
+        "schematic": "assets/05-nmos-cs.svg",
+        "plot": "assets/05-nmos-cs.plot.json"
+      },
+      "candidates": [
+        {
+          "name": "correct",
+          "label": "correct",
+          "failure_class": null,
+          "description": "Drain to RD/VDD, source to ground: a proper common-source stage in saturation.",
+          "passed": true,
+          "score": 1.0,
+          "detail": "[spec_compliance] meets spec (gain_db=12.19)",
+          "netlist_code": "* NMOS common-source amplifier (small-signal AC gain)\n.model NMOD NMOS (LEVEL=1 KP=200u VTO=1 LAMBDA=0.02)\nVDD vdd 0 DC 5\nRD vdd out 1k\nM1 out g 0 0 NMOD W=20u L=1u\nVg g 0 DC 2 AC 1\n.control\nop\nac dec 10 1 100k\nwrdata mag.txt vdb(out)\n.endc\n.end\n"
+        },
+        {
+          "name": "wrong_terminal_swap",
+          "label": "wrong",
+          "failure_class": "mosfet-terminal-swap",
+          "description": "Gate and drain swapped on M1 \u2014 a terminal-to-net error LLMs make; the output sees no signal path, so the stage does not amplify.",
+          "passed": false,
+          "score": 0.0,
+          "detail": "live sim error: RuntimeError: ngspice produced no data files.\nstderr:\nError: argument out of range for db\n  in term: vdb(out)\n\n",
+          "netlist_code": "* WRONG: gate and drain swapped on M1. The input now drives the drain node and\n* the output node drives the gate \u2014 a real terminal-to-net mapping error. The\n* output sees no signal path, so the stage does not amplify.\n* (A plain drain/source swap is NOT used here: a SPICE MOSFET is symmetric, so the\n*  simulator silently \"fixes\" it \u2014 which is itself a worth-knowing subtlety.)\n.model NMOD NMOS (LEVEL=1 KP=200u VTO=1 LAMBDA=0.02)\nVDD vdd 0 DC 5\nRD vdd out 1k\nM1 g out 0 0 NMOD W=20u L=1u\nVg g 0 DC 2 AC 1\n.control\nop\nac dec 10 1 100k\nwrdata mag.txt vdb(out)\n.endc\n.end\n"
+        }
+      ]
+    },
+    {
+      "id": "06-divider",
+      "title": "Resistor divider \u2014 no floating nodes",
+      "category": "passive",
+      "difficulty": "easy",
+      "prompt": "Produce a 2:1 resistor divider netlist (input 'in', output 'out') with NO floating/dangling nodes \u2014 every net must connect to at least two terminals.",
+      "spec": {
+        "requirement": "no floating nodes"
+      },
+      "golden_summary": "\u2014",
+      "assets": {
+        "schematic": "assets/06-divider.svg"
+      },
+      "candidates": [
+        {
+          "name": "correct",
+          "label": "correct",
+          "failure_class": null,
+          "description": "Clean 2:1 divider; every node connects to at least two terminals.",
+          "passed": true,
+          "score": 1.0,
+          "detail": "[netlist_sanity] no dangling nets",
+          "netlist_code": "* 2:1 resistor divider \u2014 clean (no floating nodes)\nV1 in 0 DC 1\nR1 in out 1k\nR2 out 0 1k\n.end\n"
+        },
+        {
+          "name": "wrong_dangling",
+          "label": "wrong",
+          "failure_class": "dangling-net",
+          "description": "Adds a stray resistor to node 'n3' that connects to nothing else \u2014 a floating/dangling net.",
+          "passed": false,
+          "score": 0.0,
+          "detail": "[netlist_sanity] dangling net(s): ['n3']",
+          "netlist_code": "* WRONG: R3 connects 'out' to node 'n3', which connects to nothing else.\n* 'n3' is a floating/dangling net (referenced only once).\nV1 in 0 DC 1\nR1 in out 1k\nR2 out 0 1k\nR3 out n3 1k\n.end\n"
+        }
+      ]
+    }
+  ],
+  "leaderboard": [
+    {
+      "model": "expert",
+      "overall": 1.0,
+      "solved": 6,
+      "total": 6,
+      "by_category": {
+        "filter": 1.0,
+        "amplifier": 1.0,
+        "active": 1.0,
+        "passive": 1.0
+      }
+    },
+    {
+      "model": "naive-llm",
+      "overall": 0.0,
+      "solved": 0,
+      "total": 6,
+      "by_category": {
+        "filter": 0.0,
+        "amplifier": 0.0,
+        "active": 0.0,
+        "passive": 0.0
+      }
+    }
+  ],
+  "failure_taxonomy": [
+    {
+      "failure_class": "rc-swapped-lp-vs-hp",
+      "count": 1,
+      "example_task": "01-rc-lowpass"
+    },
+    {
+      "failure_class": "rc-swapped-hp-vs-lp",
+      "count": 1,
+      "example_task": "02-rc-highpass"
+    },
+    {
+      "failure_class": "wrong-component-value",
+      "count": 1,
+      "example_task": "03-sallenkey-lpf"
+    },
+    {
+      "failure_class": "swapped-rf-rg",
+      "count": 1,
+      "example_task": "04-noninverting-amp"
+    },
+    {
+      "failure_class": "mosfet-terminal-swap",
+      "count": 1,
+      "example_task": "05-nmos-cs"
+    },
+    {
+      "failure_class": "dangling-net",
+      "count": 1,
+      "example_task": "06-divider"
+    }
+  ]
+}

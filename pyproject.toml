@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spec2circuit"
+version = "0.1.0"
+description = "skidl-spec2circuit: a spec-to-circuit benchmark — SKiDL/Python circuits simulated in ngspice and graded against quantitative specs, with the naive-netlist traps LLMs fall into."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "jsonschema>=4.0",  # task.json contract validation
+    "numpy>=1.24",      # parse ngspice output + extract figures of merit
+]
+
+[project.optional-dependencies]
+# Regenerating schematics + sim data (the builder). Not needed to grade.
+# schemdraw renders SVG natively (no matplotlib) — see builder/schematics.py.
+build = [
+    "schemdraw>=0.18",  # draw analog schematics (SVG backend) for the dashboard
+]
+# Optional Python-as-HDL demo (examples/skidl_noninverting.py); not used by the benchmark.
+skidl = ["skidl>=1.2"]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+spec2circuit = "spec2circuit.cli:main"
+
+[tool.setuptools]
+packages = ["spec2circuit", "spec2circuit.verifiers", "spec2circuit.builder"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: requires ngspice (live simulation); skipped by default"]
+addopts = "-m 'not integration'"

@@ -1,0 +1,9 @@
+* WRONG: swapped C and R -> this is a LOW-pass filter, not high-pass.
+V1 in 0 AC 1
+R1 in out 1k
+C1 out 0 159.155n
+.control
+ac dec 50 10 1meg
+wrdata mag.txt vdb(out)
+.endc
+.end

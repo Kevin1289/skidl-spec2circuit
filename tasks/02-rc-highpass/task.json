@@ -1,0 +1,17 @@
+{
+  "id": "02-rc-highpass",
+  "title": "RC high-pass, fc = 1 kHz",
+  "category": "filter",
+  "difficulty": "easy",
+  "prompt": "Design a first-order RC high-pass filter with a -3 dB cutoff at 1 kHz and ~0 dB high-frequency passband. Input 'in' (AC 1 V), output 'out'.",
+  "solvable": true,
+  "spec": { "fc_hz": 1000, "hf_gain_db": 0 },
+  "expected": {
+    "analysis": "ac",
+    "extract": {
+      "hf_gain_db": { "type": "value_at", "file": "mag", "x": 1000000 },
+      "fc_hz": { "type": "cutoff_3db", "file": "mag", "side": "low" }
+    }
+  },
+  "verifier": { "name": "spec_compliance", "params": { "tolerances": { "fc_hz": { "rel": 0.12 }, "hf_gain_db": { "abs": 0.5 } } } }
+}

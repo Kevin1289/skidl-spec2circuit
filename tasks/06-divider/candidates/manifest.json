@@ -1,0 +1,24 @@
+{
+  "candidates": [
+    {
+      "name": "correct",
+      "label": "correct",
+      "netlist": "correct.cir",
+      "failure_class": null,
+      "description": "Clean 2:1 divider; every node connects to at least two terminals.",
+      "produced": {
+        "netlist": "* 2:1 resistor divider \u2014 clean (no floating nodes)\nV1 in 0 DC 1\nR1 in out 1k\nR2 out 0 1k\n.end\n"
+      }
+    },
+    {
+      "name": "wrong_dangling",
+      "label": "wrong",
+      "netlist": "wrong_dangling.cir",
+      "failure_class": "dangling-net",
+      "description": "Adds a stray resistor to node 'n3' that connects to nothing else \u2014 a floating/dangling net.",
+      "produced": {
+        "netlist": "* WRONG: R3 connects 'out' to node 'n3', which connects to nothing else.\n* 'n3' is a floating/dangling net (referenced only once).\nV1 in 0 DC 1\nR1 in out 1k\nR2 out 0 1k\nR3 out n3 1k\n.end\n"
+      }
+    }
+  ]
+}

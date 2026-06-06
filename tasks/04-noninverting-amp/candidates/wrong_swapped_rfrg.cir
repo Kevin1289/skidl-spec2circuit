@@ -1,0 +1,10 @@
+* WRONG: Rf and Rg swapped (Rf=1k, Rg=10k) -> gain = 1 + 1k/10k = 1.1 (way too low).
+V1 inp 0 AC 1
+E1 out 0 inp inn 1e6
+Rf out inn 1k
+Rg inn 0 10k
+.control
+ac dec 10 1 1meg
+wrdata mag.txt vdb(out)
+.endc
+.end

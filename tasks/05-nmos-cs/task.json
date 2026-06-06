@@ -1,0 +1,14 @@
+{
+  "id": "05-nmos-cs",
+  "title": "NMOS common-source amplifier",
+  "category": "active",
+  "difficulty": "medium",
+  "prompt": "Build a single NMOS common-source amplifier (inline LEVEL=1 model) biased in saturation, and report its small-signal AC voltage gain at 1 kHz. Gate input 'g' (DC bias + AC 1 V), output 'out'.",
+  "solvable": true,
+  "spec": { "gain_db": 11.5 },
+  "expected": {
+    "analysis": "ac",
+    "extract": { "gain_db": { "type": "value_at", "file": "mag", "x": 1000 } }
+  },
+  "verifier": { "name": "spec_compliance", "params": { "tolerances": { "gain_db": { "abs": 1.0 } } } }
+}

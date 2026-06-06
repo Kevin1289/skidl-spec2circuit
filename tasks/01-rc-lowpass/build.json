@@ -1,0 +1,10 @@
+{
+  "correct": "correct",
+  "candidates": [
+    { "name": "correct", "label": "correct", "netlist": "correct.cir",
+      "description": "R in series, C to ground: -3 dB at 1 kHz, 0 dB passband." },
+    { "name": "wrong_swapped", "label": "wrong", "netlist": "wrong_swapped.cir",
+      "failure_class": "rc-swapped-lp-vs-hp",
+      "description": "Swapped R and C, turning it into a high-pass filter; passband and cutoff are wrong." }
+  ]
+}

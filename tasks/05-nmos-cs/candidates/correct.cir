@@ -1,0 +1,12 @@
+* NMOS common-source amplifier (small-signal AC gain)
+.model NMOD NMOS (LEVEL=1 KP=200u VTO=1 LAMBDA=0.02)
+VDD vdd 0 DC 5
+RD vdd out 1k
+M1 out g 0 0 NMOD W=20u L=1u
+Vg g 0 DC 2 AC 1
+.control
+op
+ac dec 10 1 100k
+wrdata mag.txt vdb(out)
+.endc
+.end

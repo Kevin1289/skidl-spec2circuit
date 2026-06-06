@@ -1,0 +1,10 @@
+{
+  "correct": "correct",
+  "candidates": [
+    { "name": "correct", "label": "correct", "netlist": "correct.cir",
+      "description": "Rf=10k, Rg=1k -> gain = 1 + Rf/Rg = 11 (≈20.8 dB)." },
+    { "name": "wrong_swapped_rfrg", "label": "wrong", "netlist": "wrong_swapped_rfrg.cir",
+      "failure_class": "swapped-rf-rg",
+      "description": "Swapped Rf and Rg (1k/10k) -> gain collapses to 1.1 (≈0.8 dB)." }
+  ]
+}

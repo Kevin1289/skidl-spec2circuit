@@ -1,0 +1,10 @@
+* Non-inverting amp, gain = 1 + Rf/Rg = 11 (ideal op-amp via VCVS)
+V1 inp 0 AC 1
+E1 out 0 inp inn 1e6
+Rf out inn 10k
+Rg inn 0 1k
+.control
+ac dec 10 1 1meg
+wrdata mag.txt vdb(out)
+.endc
+.end

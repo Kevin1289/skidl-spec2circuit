@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://skidl-spec2circuit/schema/task.schema.json",
+  "title": "skidl-spec2circuit task",
+  "type": "object",
+  "required": ["id", "title", "category", "difficulty", "prompt", "solvable", "spec", "verifier"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[0-9]{2}-[a-z0-9-]+$" },
+    "title": { "type": "string", "minLength": 3 },
+    "category": { "type": "string", "enum": ["passive", "filter", "amplifier", "active", "measurement"] },
+    "difficulty": { "type": "string", "enum": ["easy", "medium", "hard"] },
+    "prompt": { "type": "string", "minLength": 10 },
+    "solvable": { "type": "boolean" },
+    "spec": {
+      "type": "object",
+      "description": "the quantitative target(s) a correct circuit must meet",
+      "additionalProperties": true
+    },
+    "expected": { "type": "object" },
+    "verifier": {
+      "oneOf": [
+        { "$ref": "#/$defs/verifierSpec" },
+        { "type": "array", "items": { "$ref": "#/$defs/verifierSpec" }, "minItems": 1 }
+      ]
+    }
+  },
+  "$defs": {
+    "verifierSpec": {
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "enum": ["spec_compliance", "netlist_sanity"] },
+        "params": { "type": "object" }
+      }
+    }
+  }
+}

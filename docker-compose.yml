@@ -1,0 +1,13 @@
+name: skidl-spec2circuit
+
+services:
+  worker:
+    build:
+      context: .
+      dockerfile: infra/worker/Dockerfile
+    volumes:
+      - .:/app
+    working_dir: /app
+    environment:
+      PYTHONPATH: /app
+    # used via `docker compose run --rm worker ...`

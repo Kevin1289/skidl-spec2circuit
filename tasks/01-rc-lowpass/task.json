@@ -1,0 +1,17 @@
+{
+  "id": "01-rc-lowpass",
+  "title": "RC low-pass, fc = 1 kHz",
+  "category": "filter",
+  "difficulty": "easy",
+  "prompt": "Design a first-order RC low-pass filter with a -3 dB cutoff at 1 kHz and ~0 dB passband gain. Input node 'in' (AC 1 V), output node 'out'.",
+  "solvable": true,
+  "spec": { "fc_hz": 1000, "dc_gain_db": 0 },
+  "expected": {
+    "analysis": "ac",
+    "extract": {
+      "dc_gain_db": { "type": "value_at", "file": "mag", "x": 10 },
+      "fc_hz": { "type": "cutoff_3db", "file": "mag", "side": "high" }
+    }
+  },
+  "verifier": { "name": "spec_compliance", "params": { "tolerances": { "fc_hz": { "rel": 0.12 }, "dc_gain_db": { "abs": 0.5 } } } }
+}
